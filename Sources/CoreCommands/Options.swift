@@ -662,10 +662,9 @@ public struct TestLibraryOptions: ParsableArguments {
     ///
     /// Callers will generally want to use ``enableSwiftTestingLibrarySupport`` since it will
     /// have the correct default value if the user didn't specify one.
-    @Flag(name: .customLong("swift-testing"),
-          inversion: .prefixedEnableDisable,
+    @Flag(name: .customLong("enable-swift-testing"),
           help: "Enable support for Swift Testing.")
-    public var explicitlyEnableSwiftTestingLibrarySupport: Bool?
+    public var explicitlyEnableSwiftTestingLibrarySupport: Bool = false
 
     /// Legacy experimental equivalent of ``explicitlyEnableSwiftTestingLibrarySupport``.
     ///
@@ -692,7 +691,7 @@ public struct TestLibraryOptions: ParsableArguments {
             }
             return false
         case .swiftTesting:
-            return explicitlyEnableSwiftTestingLibrarySupport ?? explicitlyEnableExperimentalSwiftTestingLibrarySupport ?? `default`
+            return explicitlyEnableSwiftTestingLibrarySupport || (explicitlyEnableExperimentalSwiftTestingLibrarySupport ?? false)
         }
     }
 
