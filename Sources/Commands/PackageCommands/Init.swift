@@ -62,7 +62,7 @@ extension SwiftPackageCommand {
 
             let packageName = self.packageName ?? cwd.basename
 
-            // Testing is on by default, with XCTest only enabled explicitly.
+            // Testing libraries are enabled explicitly.
             // For macros this is reversed, since we don't support testing
             // macros with Swift Testing yet.
             var supportedTestingLibraries = Set<TestingLibrary>()
